@@ -1,0 +1,106 @@
+<svg fill="none" viewBox="0 0 900 260" width="900" height="260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+
+    <style>
+      .bg { fill: #000000; }
+      .title { font: 700 40px "Courier New", Courier, monospace; fill: #ffffff; letter-spacing: 10px; }
+      .title-glitch { font: 700 40px "Courier New", Courier, monospace; fill: #888888; letter-spacing: 10px; }
+      .sub { font: 400 14px "Courier New", Courier, monospace; fill: #b3b3b3; letter-spacing: 3px; }
+      .hud { font: 400 11px "Courier New", Courier, monospace; fill: #666666; letter-spacing: 2px; }
+
+      /* 1. Seamless Starfield Drift */
+      @keyframes drift {
+        from { transform: translateX(0px); }
+        to   { transform: translateX(-900px); }
+      }
+      .stars-slow { animation: drift 42s linear infinite; }
+      .stars-fast { animation: drift 18s linear infinite; }
+
+      /* 2. Orbital Rotation */
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+      .orbit-a { animation: spin 24s linear infinite; }
+      .orbit-b { animation: spin 14s linear infinite reverse; }
+
+      /* 3. Glitching Title Text */
+      @keyframes glitch {
+        0%, 92%, 100% { transform: translate(0, 0); opacity: 0; }
+        93% { transform: translate(-3px, 1px); opacity: 0.7; }
+        95% { transform: translate(3px, -1px); opacity: 0.5; }
+        97% { transform: translate(-2px, 0); opacity: 0.8; }
+      }
+      .glitch-layer { animation: glitch 4.5s infinite; }
+
+      /* 4. Typing Subtitle Reveal */
+      @keyframes typeReveal {
+        0%   { clip-path: inset(0 100% 0 0); }
+        45%  { clip-path: inset(0 0% 0 0); }
+        85%  { clip-path: inset(0 0% 0 0); }
+        100% { clip-path: inset(0 100% 0 0); }
+      }
+      .typing-text { animation: typeReveal 7s steps(36, end) infinite; }
+
+      /* 5. Blinking Cursor &amp; Pulsing HUD */
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      .cursor { animation: blink 0.9s steps(1) infinite; }
+      .pulse  { animation: pulse 2.5s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="260" rx="10" class="bg" />
+
+  
+  <g class="stars-slow" fill="#ffffff" opacity="0.45">
+    <circle cx="70" cy="45" r="1" /><circle cx="220" cy="195" r="1.2" />
+    <circle cx="380" cy="60" r="0.9" /><circle cx="510" cy="220" r="1.1" />
+    <circle cx="670" cy="40" r="1" /><circle cx="810" cy="180" r="1.2" />
+    <circle cx="970" cy="45" r="1" /><circle cx="1120" cy="195" r="1.2" />
+    <circle cx="1280" cy="60" r="0.9" /><circle cx="1410" cy="220" r="1.1" />
+    <circle cx="1570" cy="40" r="1" /><circle cx="1710" cy="180" r="1.2" />
+  </g>
+
+  
+  <g class="stars-fast" fill="#ffffff" opacity="0.9">
+    <circle cx="130" cy="85" r="1.4" /><circle cx="310" cy="230" r="1.1" />
+    <circle cx="460" cy="120" r="1.5" /><circle cx="610" cy="165" r="1.2" />
+    <circle cx="760" cy="55" r="1.4" /><circle cx="860" cy="215" r="1.1" />
+    <circle cx="1030" cy="85" r="1.4" /><circle cx="1210" cy="230" r="1.1" />
+    <circle cx="1360" cy="120" r="1.5" /><circle cx="1510" cy="165" r="1.2" />
+    <circle cx="1660" cy="55" r="1.4" /><circle cx="1760" cy="215" r="1.1" />
+  </g>
+
+  
+  <g transform="translate(730, 130)">
+    <g class="orbit-a">
+      <circle r="66" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="16 10" />
+      <circle cx="66" cy="0" r="3" fill="#ffffff" />
+    </g>
+    <g class="orbit-b">
+      <circle r="92" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 14" />
+      <circle cx="-92" cy="0" r="2.2" fill="#cccccc" />
+    </g>
+    <circle r="36" fill="#000000" stroke="#ffffff" stroke-width="1.5" />
+  </g>
+
+  
+  <circle cx="52" cy="38" r="3.5" fill="#ffffff" class="pulse" />
+  <text x="66" y="42" class="hud">SYS // ORBITAL_NODE  [TRANSMISSION LIVE]</text>
+
+  
+  <text x="48" y="135" class="title-glitch glitch-layer">SAHIL</text>
+  <text x="48" y="135" class="title">SAHIL<tspan class="cursor">_</tspan></text>
+
+  
+  <text x="48" y="172" class="sub typing-text">BUILDING GAMES, WEB SYSTEMS &amp; WORLDS</text>
+
+  <text x="48" y="226" class="hud">HTML5 // JS // THREE.JS // PYTHON</text>
+
+  <rect width="900" height="260" rx="10" fill="url(#scanlines)" />
+  <rect x="0.5" y="0.5" width="899" height="259" rx="10" stroke="#262626" stroke-width="1" />
+</svg>
