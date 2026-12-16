@@ -18,11 +18,6 @@
           <img src="./assets/card-coherence.svg" width="420" alt="Coherence" />
         </a>
       </td>
-      <td>
-        <a href="https://github.com/YOUR_USERNAME" target="_blank">
-          <img src="./assets/card-project2.svg" width="420" alt="Project 2" />
-        </a>
-      </td>
     </tr>
   </table>
 </div>
