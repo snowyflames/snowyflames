@@ -1,0 +1,45 @@
+<svg fill="none" viewBox="0 0 430 140" width="430" height="140" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #000000; }
+      .name { font: 700 20px "Courier New", Courier, monospace; fill: #ffffff; letter-spacing: 4px; }
+      .desc { font: 400 12px "Courier New", Courier, monospace; fill: #999999; }
+      .tag  { font: 400 11px "Courier New", Courier, monospace; fill: #666666; letter-spacing: 1.5px; }
+
+      /* Animated Border Trace */
+      @keyframes trace {
+        from { stroke-dashoffset: 1140; }
+        to   { stroke-dashoffset: 0; }
+      }
+      /* Mini Sliding Block (Coherence nod) */
+      @keyframes slide {
+        0%, 100% { transform: translate(0, 0); }
+        25%      { transform: translate(18px, 0); }
+        50%      { transform: translate(18px, 18px); }
+        75%      { transform: translate(0, 18px); }
+      }
+      .border-glow {
+        stroke-dasharray: 140 1000;
+        animation: trace 6s linear infinite;
+      }
+      .block { animation: slide 4s cubic-bezier(0.7, 0, 0.3, 1) infinite; }
+    </style>
+  </defs>
+
+  <rect width="430" height="140" rx="8" class="bg" />
+  
+  <rect x="1" y="1" width="428" height="138" rx="8" stroke="#222222" stroke-width="1" />
+  <rect x="1" y="1" width="428" height="138" rx="8" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5" class="border-glow" />
+
+  
+  <text x="24" y="42" class="name">COHERENCE</text>
+  <text x="24" y="68" class="desc">Multi-maze synchronized sliding puzzle PWA</text>
+  <text x="24" y="86" class="desc">with 100 levels &amp; generative CRT audio.</text>
+  <text x="24" y="118" class="tag">[ HTML5 // JS // WEB AUDIO // LIVE ]</text>
+
+  
+  <g transform="translate(360, 44)">
+    <rect width="38" height="38" stroke="#333333" stroke-width="1" />
+    <rect x="4" y="4" width="12" height="12" fill="#ffffff" class="block" />
+  </g>
+</svg>
